@@ -295,11 +295,12 @@
             <span class="text-[10px] font-mono uppercase bg-amber-950 text-amber-300 px-2 py-0.5 rounded border border-amber-700">Hogar & Norma Eléctrica</span>
             <h3 class="text-xl font-bold text-white mt-2 mb-2 group-hover:text-amber-300 transition-colors">Instalación Eléctrica Residencial</h3>
             <p class="text-xs text-slate-400 leading-relaxed mb-4">
-              Instalación y mantenimiento de circuitos domésticos con calibres normados: <strong class="text-slate-200">#12 AWG</strong> para tomacorrientes y <strong class="text-slate-200">#14 AWG</strong> para puntos de luz y luminarias, respetando el código de colores reglamentario.
+              Instalación y mantenimiento de circuitos domésticos con calibres normados: <strong class="text-slate-200">#12 AWG</strong> para tomacorrientes y <strong class="text-slate-200">#14 AWG</strong> para puntos de luz, diferenciando fase, neutro y tierra mediante código de colores y cintas aislantes de identificación.
             </p>
             <ul class="text-xs text-slate-300 space-y-1.5 font-medium border-t border-brand-border/60 pt-3">
-              <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Puntos de tomacorriente dobles, GFCI y aterrizados</li>
-              <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Puntos de luz, reflectores e interruptores simples/conmutados</li>
+              <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Puntos de tomacorriente dobles, GFCI y circuitos dedicados</li>
+              <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Puntos de luz, luminarias LED e interruptores simples/conmutados</li>
+              <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Habilitación de puesta a tierra (varilla Copperweld si el hogar no posee)</li>
               <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Detección de cortocircuitos, revisión de breakers y polaridad</li>
             </ul>
           </div>
@@ -488,14 +489,14 @@
 
                 <!-- Price Box -->
                 <div class="pt-4 border-t border-brand-border text-center bg-brand-black/60 rounded-xl p-4">
-                  <div class="text-xs text-slate-400 uppercase font-mono tracking-wider">Mano de Obra Estimada Total</div>
+                  <div id="summary-price-label" class="text-xs text-slate-400 uppercase font-mono tracking-wider">Mano de Obra Estimada Total</div>
                   <div class="flex items-baseline justify-center gap-1 my-1">
                     <span class="text-lg font-mono text-brand-cyan">$</span>
-                    <span id="summary-total-price" class="text-4xl sm:text-5xl font-extrabold text-white font-mono">22</span>
+                    <span id="summary-total-price" class="text-4xl sm:text-5xl font-extrabold text-white font-mono">20</span>
                     <span class="text-xs text-slate-400 font-mono">USD</span>
                   </div>
-                  <p class="text-[11px] text-slate-400">
-                    *Valor referencial de mano de obra. Materiales específicos (cable #12/#14, breakers, canaletas) se cotizan según metraje real.
+                  <p id="summary-disclaimer-note" class="text-[11px] text-slate-400">
+                    *Valor referencial de mano de obra. Materiales eléctricos (cable #12/#14 AWG, breakers, tomas, luminarias o canaletas) se cotizan según metraje real.
                   </p>
                 </div>
 
@@ -650,12 +651,12 @@
                   <i class="fa-solid fa-bolt"></i>
                 </div>
                 <span class="px-3 py-1 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-bold mb-2">INSTALACIÓN RESIDENCIAL SEGURA</span>
-                <h3 class="text-xl sm:text-2xl font-black text-amber-200">Cableado #12/#14 AWG & Polaridad Verificada</h3>
+                <h3 class="text-xl sm:text-2xl font-black text-amber-200">Cableado #12/#14 AWG & Código de Colores</h3>
                 <p class="text-xs sm:text-sm text-slate-300 max-w-md mt-2">
-                  Tomacorrientes en calibre #12 AWG y luminarias en #14 AWG con código de colores respetado, interruptores probados, breakers etiquetados y voltaje verificado con multímetro.
+                  Tomacorrientes en calibre #12 AWG y luminarias en #14 AWG con identificación de fase, neutro y tierra (código de colores + cintas aislantes), puesta a tierra verificada y breakers etiquetados.
                 </p>
                 <div class="mt-4 flex flex-wrap justify-center gap-3 text-xs font-mono text-amber-300">
-                  <span class="bg-black/70 px-3 py-1.5 rounded-lg border border-amber-700">Polaridad & Voltaje OK ✓</span>
+                  <span class="bg-black/70 px-3 py-1.5 rounded-lg border border-amber-700">Polaridad & Tierra OK ✓</span>
                   <span class="bg-black/70 px-3 py-1.5 rounded-lg border border-amber-700">Breakers Etiquetados</span>
                 </div>
               </div>
@@ -1080,14 +1081,15 @@
         shortLabel: 'Puntos de Tomacorriente (#12 AWG)',
         icon: 'fa-solid fa-plug',
         accent: 'amber',
-        rate: 20,
+        rate: 24,
         unitSingular: 'Punto de tomacorriente',
         unitPlural: 'Puntos de tomacorriente',
         maxQty: 20,
         addons: [
-          { id: 'toma_aterrizada', label: 'Punto dedicado con tierra física (PC / Electrodomésticos)', price: 12 },
+          { id: 'toma_bajada_tierra', label: 'Bajada de línea de tierra (#12 AWG verde/desnudo) desde tablero existente', price: 18 },
+          { id: 'toma_varilla_tierra', label: 'Instalación de puesta a tierra nueva (varilla Copperweld + conector, si casa no tiene)', price: 45 },
           { id: 'toma_canaleta', label: 'Canalización con tubería EMT/PVC o canaleta', price: 15 },
-          { id: 'toma_breaker', label: 'Instalación / cambio de breaker dedicado en tablero', price: 12 }
+          { id: 'toma_breaker', label: 'Instalación / cambio de breaker dedicado en tablero + etiquetado', price: 14 }
         ]
       },
       {
@@ -1096,13 +1098,13 @@
         shortLabel: 'Puntos de Luz / Luminarias (#14 AWG)',
         icon: 'fa-solid fa-lightbulb',
         accent: 'amber',
-        rate: 16,
+        rate: 18,
         unitSingular: 'Punto de luz / luminaria',
         unitPlural: 'Puntos de luz / luminarias',
         maxQty: 25,
         addons: [
-          { id: 'luz_conmutada', label: 'Interruptor conmutado (encendido desde 2 puntos)', price: 10 },
-          { id: 'luz_sensor', label: 'Instalación con sensor de movimiento o fotocélula', price: 12 },
+          { id: 'luz_conmutada', label: 'Interruptor conmutado (encendido desde 2 puntos)', price: 12 },
+          { id: 'luz_sensor', label: 'Instalación con sensor de movimiento o fotocélula', price: 14 },
           { id: 'luz_canaleta', label: 'Canalización con tubería EMT/PVC o canaleta', price: 15 }
         ]
       },
@@ -1117,8 +1119,9 @@
         unitPlural: 'Revisiones / Circuitos',
         maxQty: 10,
         addons: [
-          { id: 'diag_breaker', label: 'Reemplazo de breaker defectuoso y etiquetado', price: 12 },
-          { id: 'diag_polaridad', label: 'Corrección de polaridad invertida en tomacorrientes', price: 10 }
+          { id: 'diag_breaker', label: 'Reemplazo de breaker defectuoso y etiquetado de tablero', price: 14 },
+          { id: 'diag_polaridad', label: 'Corrección de polaridad invertida y medición de tierra física', price: 15 },
+          { id: 'diag_varilla_tierra', label: 'Habilitación de sistema de puesta a tierra (varilla Copperweld)', price: 45 }
         ]
       },
       {
@@ -1132,8 +1135,8 @@
         unitPlural: 'Equipos PC/Laptop',
         maxQty: 15,
         addons: [
-          { id: 'pc_pasta', label: 'Pasta térmica de alto rendimiento (Arctic / Grizzly)', price: 10 },
-          { id: 'pc_pads', label: 'Reemplazo de thermal pads en GPU / VRM', price: 12 }
+          { id: 'pc_pasta', label: 'Pasta térmica de alto rendimiento (Arctic MX-4 / Grizzly)', price: 10 },
+          { id: 'pc_pads', label: 'Reemplazo de thermal pads en GPU / VRM', price: 14 }
         ]
       },
       {
@@ -1142,13 +1145,13 @@
         shortLabel: 'Formateo + SO + Drivers',
         icon: 'fa-brands fa-windows',
         accent: 'cyan',
-        rate: 20,
+        rate: 22,
         unitSingular: 'Equipo PC/Laptop',
         unitPlural: 'Equipos PC/Laptop',
         maxQty: 15,
         addons: [
           { id: 'fmt_respaldo', label: 'Respaldo integral de datos antes de formatear', price: 15 },
-          { id: 'fmt_ssd', label: 'Instalación / migración a disco sólido SSD / NVMe', price: 12 }
+          { id: 'fmt_ssd', label: 'Instalación física y migración a disco sólido SSD / NVMe', price: 15 }
         ]
       },
       {
@@ -1157,13 +1160,13 @@
         shortLabel: 'Instalación de Cámaras (CCTV/IP)',
         icon: 'fa-solid fa-video',
         accent: 'cyan',
-        rate: 35,
+        rate: 38,
         unitSingular: 'Cámara CCTV/IP',
         unitPlural: 'Cámaras CCTV/IP',
         maxQty: 16,
         addons: [
-          { id: 'cam_app', label: 'Configuración de monitoreo remoto en celulares + alertas', price: 10 },
-          { id: 'cam_caja', label: 'Cajas de paso estancas IP65 para exterior', price: 15 }
+          { id: 'cam_app', label: 'Configuración de monitoreo remoto en celulares + alertas', price: 12 },
+          { id: 'cam_caja', label: 'Cajas de paso estancas IP65 + baluns/conectores protegidos', price: 16 }
         ]
       },
       {
@@ -1172,13 +1175,13 @@
         shortLabel: 'Puntos de Red / Peinado UTP',
         icon: 'fa-solid fa-network-wired',
         accent: 'cyan',
-        rate: 18,
+        rate: 20,
         unitSingular: 'Punto de red UTP',
         unitPlural: 'Puntos de red UTP',
         maxQty: 20,
         addons: [
           { id: 'utp_canaleta', label: 'Canalización plástica rígida y rotulación de puntos', price: 18 },
-          { id: 'utp_rack', label: 'Ordenamiento y peinado de router / switch / gabinete', price: 20 }
+          { id: 'utp_rack', label: 'Ordenamiento y peinado de router / switch / gabinete', price: 22 }
         ]
       },
       {
@@ -1192,8 +1195,8 @@
         unitPlural: 'Redes / Routers',
         maxQty: 5,
         addons: [
-          { id: 'sec_invitados', label: 'Red WiFi aislada para invitados / cámaras IoT', price: 10 },
-          { id: 'sec_malware', label: 'Auditoría y limpieza de malware en equipos conectados', price: 15 }
+          { id: 'sec_invitados', label: 'Red WiFi aislada para invitados / cámaras IoT', price: 12 },
+          { id: 'sec_malware', label: 'Auditoría y limpieza de malware en equipos conectados', price: 18 }
         ]
       },
       {
@@ -1202,14 +1205,14 @@
         shortLabel: 'Landing Page / Sitio Web Profesional (.dev)',
         icon: 'fa-solid fa-globe',
         accent: 'blue',
-        rate: 140,
+        rate: 150,
         unitSingular: 'Proyecto Web',
         unitPlural: 'Proyectos Web',
         maxQty: 3,
         fullWidth: true,
         addons: [
           { id: 'web_dominio', label: 'Configuración de dominio personalizado + HTTPS / SSL', price: 15 },
-          { id: 'web_cotizador', label: 'Formulario interactivo conectado a WhatsApp', price: 20 }
+          { id: 'web_cotizador', label: 'Cotizador interactivo conectado a WhatsApp', price: 25 }
         ]
       }
     ];
@@ -1224,9 +1227,85 @@
     const calcModality = document.getElementById('calc-modality');
     const summaryItemsList = document.getElementById('summary-items-list');
     const summaryModality = document.getElementById('summary-modality');
+    const summaryPriceLabel = document.getElementById('summary-price-label');
+    const summaryDisclaimerNote = document.getElementById('summary-disclaimer-note');
     const summaryTotalPrice = document.getElementById('summary-total-price');
     const summaryMsgPreview = document.getElementById('summary-msg-preview');
     const btnWhatsappQuote = document.getElementById('btn-whatsapp-quote');
+
+    function getContextualQuoteDetails(activeIds) {
+      const hasWeb = activeIds.includes('web');
+      const elecIds = ['tomas_electricas', 'puntos_luz', 'diagnostico_electrico'];
+      const pcIds = ['mantenimiento', 'formateo'];
+      const camCablingIds = ['camaras', 'cableado'];
+      const secIds = ['seguridad'];
+
+      const hasElec = activeIds.some(id => elecIds.includes(id));
+      const hasPc = activeIds.some(id => pcIds.includes(id));
+      const hasCamCabling = activeIds.some(id => camCablingIds.includes(id));
+      const hasSec = activeIds.some(id => secIds.includes(id));
+
+      const physicalCategoriesCount = [hasElec, hasPc, hasCamCabling, hasSec].filter(Boolean).length;
+
+      // 1. Only Web Development selected
+      if (hasWeb && physicalCategoriesCount === 0) {
+        return {
+          modalityText: 'Remoto / Online (Reunión virtual)',
+          priceLabel: 'Inversión Estimada de Desarrollo',
+          note: '*Valor referencial de desarrollo. Dominio (.dev/.com) y hosting anual se cotizan por separado según el proveedor.'
+        };
+      }
+
+      // 2. Mix of Web Development + any physical service
+      if (hasWeb && physicalCategoriesCount > 0) {
+        return {
+          modalityText: calcModality.value.includes('Domicilio') ? 'Domicilio / Local (Guayaquil)' : 'Taller / Remoto',
+          priceLabel: 'Inversión y Mano de Obra Estimada',
+          note: '*Valor referencial estimado. Materiales físicos, licencias o dominios se detallan por separado en la proforma final.'
+        };
+      }
+
+      // 3. Mix of multiple distinct physical areas (e.g., Electrical + Cameras or PC)
+      if (physicalCategoriesCount > 1) {
+        return {
+          modalityText: calcModality.value.includes('Domicilio') ? 'Domicilio / Local (Guayaquil)' : 'Taller / Remoto',
+          priceLabel: 'Mano de Obra Estimada Total',
+          note: '*Valor referencial de mano de obra técnica. Materiales, cableado y repuestos específicos se detallan tras evaluación en sitio.'
+        };
+      }
+
+      // 4. Single physical category cases
+      if (hasElec) {
+        return {
+          modalityText: calcModality.value.includes('Domicilio') ? 'Domicilio / Local (Guayaquil)' : 'Taller / Remoto',
+          priceLabel: 'Mano de Obra Estimada Total',
+          note: '*Valor referencial de mano de obra bajo código de colores (fase, neutro, tierra). Materiales (cable #12/#14 AWG, varilla Copperweld, breakers, tomas o canaletas) se cotizan según metraje real.'
+        };
+      }
+
+      if (hasPc) {
+        return {
+          modalityText: calcModality.value.includes('Domicilio') ? 'Domicilio / Local (Guayaquil)' : 'Taller / Remoto',
+          priceLabel: 'Mano de Obra Estimada Total',
+          note: '*Valor referencial de mano de obra. Repuestos físicos (SSD, memoria RAM, cargadores o ventiladores) se cotizan previo diagnóstico.'
+        };
+      }
+
+      if (hasCamCabling) {
+        return {
+          modalityText: calcModality.value.includes('Domicilio') ? 'Domicilio / Local (Guayaquil)' : 'Taller / Remoto',
+          priceLabel: 'Mano de Obra Estimada Total',
+          note: '*Valor referencial de mano de obra e instalación. Equipos (DVR/NVR, cámaras, discos duros, cable UTP o canaletas) se cotizan según el proyecto.'
+        };
+      }
+
+      // 5. Security / Router Hardening only
+      return {
+        modalityText: calcModality.value.includes('Domicilio') ? 'Domicilio / Local (Guayaquil)' : 'Taller / Remoto',
+        priceLabel: 'Servicio Técnico Estimado',
+        note: '*Valor referencial del servicio técnico. Equipos activos adicionales (routers, repetidores o switches) se cotizan según cobertura requerida.'
+      };
+    }
 
     function formatServiceQty(service, qty) {
       return qty === 1 ? `1 ${service.unitSingular}` : `${qty} ${service.unitPlural}`;
@@ -1404,6 +1483,7 @@
       const msgLines = [];
       const previewLines = [];
       summaryItemsList.innerHTML = '';
+      const activeIds = Object.keys(selectedServicesState);
 
       SERVICES_CATALOG.forEach(service => {
         const state = selectedServicesState[service.id];
@@ -1440,13 +1520,16 @@
         previewLines.push(`> ${service.name} (${formattedQty}): $${serviceSubtotal}`);
       });
 
-      summaryModality.textContent = calcModality.value.includes('Domicilio') ? 'Domicilio / Local' : 'Taller / Remoto';
+      const contextualDetails = getContextualQuoteDetails(activeIds);
+      summaryModality.textContent = contextualDetails.modalityText;
+      summaryPriceLabel.textContent = contextualDetails.priceLabel;
+      summaryDisclaimerNote.textContent = contextualDetails.note;
       summaryTotalPrice.textContent = grandTotal;
 
-      const plainMsg = `Hola Danny! Solicito cotización multiservicio desde Dannyweb.dev:\n` +
+      const plainMsg = `Hola Danny! Solicito cotización desde Dannyweb.dev:\n` +
                        `${msgLines.join('\n')}\n` +
-                       `• Modalidad: ${calcModality.value}\n` +
-                       `• Mano de obra estimada total: $${grandTotal} USD`;
+                       `• Modalidad: ${contextualDetails.modalityText}\n` +
+                       `• Total estimado: $${grandTotal} USD`;
 
       summaryMsgPreview.textContent = `${previewLines.join('\n')}\n> Total Est: $${grandTotal} USD`;
       btnWhatsappQuote.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(plainMsg)}`;
